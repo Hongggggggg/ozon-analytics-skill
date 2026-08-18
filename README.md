@@ -1,23 +1,32 @@
-# Ozon Analytics Skill
+# Ozon 店铺数据分析 Skill
 
-Codex project skill for read-only Ozon Seller API analytics.
+这是一个面向 Codex 的项目级 Skill，通过只读方式调用 Ozon Seller API，分析 Ozon 店铺经营数据。
 
-It can collect store traffic, product-page views, cart activity, conversion, orders, revenue, delivery, cancellations, returns, and search-position data. Reports can be returned in chat, written to Excel, or scheduled as a daily local analysis.
+它可以采集并分析店铺曝光、商品详情页访问、加购、转化率、订单、销售额、配送、取消、退货和搜索排名等数据。分析结果可以直接在对话中展示、导出为 Excel 表格，也可以配置为每日定时分析任务。
 
-## Use
+## 使用方法
 
-Invoke the project skill:
+在 Codex 中调用项目 Skill：
 
 ```text
-Use $ozon-analyze-store to analyze my Ozon store.
+使用 $ozon-analyze-store 分析我的 Ozon 店铺。
 ```
 
-On first use, the skill asks for the Ozon Client ID and API key, validates them through a read-only request, and stores them locally in `.ozon/credentials.json`. That file is ignored by Git.
+首次使用时，Skill 会先询问你重点关注的数据、日期范围、输出形式以及是否需要每日定时分析，然后要求提供 Ozon `Client ID` 和 API 密钥。凭据会通过只读 API 请求进行验证，并仅保存在项目本地的 `.ozon/credentials.json` 中；该文件已被 Git 忽略，不会上传到仓库。
 
-## Safety
+## 功能范围
 
-- Read-only Seller API workflow
-- No product, price, stock, or order mutations
-- API keys are excluded from reports and version control
-- SKU variants are aggregated by Ozon `model_id` for merged-product reporting
-- Derived detail-view rates are explicitly labeled as approximations, not official CTR
+- 店铺及商品曝光、详情页访问和加购数据
+- 转化率、订单量和销售额分析
+- 配送、取消和退货情况
+- 商品搜索位置分析
+- 按 Ozon `model_id` 汇总同一商品下的多个 SKU 变体
+- 对话形式或 Excel 表格形式输出
+- 可选的每日定时分析
+
+## 安全说明
+
+- 全程使用只读 Seller API，不修改商品、价格、库存或订单
+- API 密钥不会出现在报告或版本控制中
+- 同一商品的 SKU 变体会按 Ozon `model_id` 合并统计
+- 无法直接获得官方点击率时，报告中的推算指标会明确标记为近似值，不会冒充官方 CTR
