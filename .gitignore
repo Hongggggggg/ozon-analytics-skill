@@ -1,0 +1,4 @@
+.ozon/credentials.json
+.ozon/runtime/
+__pycache__/
+*.pyc

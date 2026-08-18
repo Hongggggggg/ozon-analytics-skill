@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ozon 店铺数据分析"
+  short_description: "通过 Seller API 分析店铺流量、销售和转化数据"
+  default_prompt: "Use $ozon-analyze-store to analyze my Ozon store data and optionally schedule a daily report."
